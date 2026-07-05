@@ -5,8 +5,8 @@ import {
     useSetUserHomeNamespace,
     useAddUserNamespace,
     useRemoveUserNamespace,
-} from '@vendidit/auth-client/preact';
-import type { NamespaceInfo } from '@vendidit/auth-client';
+} from '@rw3iss/auth-client/preact';
+import type { NamespaceInfo } from '@rw3iss/auth-client';
 import { PoolSearchInput } from './PoolSearchInput.js';
 import { PoolChips } from './PoolChips.js';
 

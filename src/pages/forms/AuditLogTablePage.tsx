@@ -1,8 +1,8 @@
-import { AuditLogTable } from '@vendidit/auth-client/preact/ui/forms';
-import { ProtectedRoute, RoleGate } from '@vendidit/auth-client/preact/ui/atoms';
+import { AuditLogTable } from '@rw3iss/auth-client/preact/ui/forms';
+import { ProtectedRoute, RoleGate } from '@rw3iss/auth-client/preact/ui/atoms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { AuditLogTable, RoleGate } from '@vendidit/auth-client/preact/ui';
+const code = `import { AuditLogTable, RoleGate } from '@rw3iss/auth-client/preact/ui';
 
 export function AdminAuditPage() {
   return (

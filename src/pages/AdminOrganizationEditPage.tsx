@@ -6,8 +6,8 @@ import {
     useCreateOrg,
     useDeleteOrg,
     useAdminListOrgMembers,
-} from '@vendidit/auth-client/preact';
-import type { Organization } from '@vendidit/auth-client';
+} from '@rw3iss/auth-client/preact';
+import type { Organization } from '@rw3iss/auth-client';
 import { AdminPage } from '../infra/guards/AdminPage.js';
 import { OrgAdminCard } from './OrgAdminCard.js';
 import { formatDate } from '../infra/format.js';

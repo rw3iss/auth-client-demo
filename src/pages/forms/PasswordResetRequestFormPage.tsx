@@ -1,7 +1,7 @@
-import { PasswordResetRequestForm } from '@vendidit/auth-client/preact/ui/forms';
+import { PasswordResetRequestForm } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { PasswordResetRequestForm } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { PasswordResetRequestForm } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function ForgotPage() {
   return <PasswordResetRequestForm />;

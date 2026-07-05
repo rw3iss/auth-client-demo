@@ -1,8 +1,8 @@
-import { DeleteAccountForm } from '@vendidit/auth-client/preact/ui/forms';
-import { ProtectedRoute } from '@vendidit/auth-client/preact/ui/atoms';
+import { DeleteAccountForm } from '@rw3iss/auth-client/preact/ui/forms';
+import { ProtectedRoute } from '@rw3iss/auth-client/preact/ui/atoms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { DeleteAccountForm, ProtectedRoute } from '@vendidit/auth-client/preact/ui';
+const code = `import { DeleteAccountForm, ProtectedRoute } from '@rw3iss/auth-client/preact/ui';
 
 export function DangerZone() {
   return (

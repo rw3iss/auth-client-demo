@@ -1,5 +1,5 @@
-import type { AppWebhook } from '@vendidit/auth-client';
-import { APP_WEBHOOK_EVENTS } from '@vendidit/auth-client';
+import type { AppWebhook } from '@rw3iss/auth-client';
+import { APP_WEBHOOK_EVENTS } from '@rw3iss/auth-client';
 
 /**
  * WebhooksEditor — reusable editor for an app's outbound webhook list
@@ -135,7 +135,7 @@ export function WebhooksEditor(props: WebhooksEditorProps) {
                     password removed. <strong>Slack:</strong> URLs under <code>hooks.slack.com</code>{' '}
                     automatically receive a Slack-formatted <code>{'{"text": …}'}</code> summary
                     instead of the raw envelope. Other receivers (n8n, Zapier, your own services)
-                    get the full envelope with an <code>X-Vendidit-Event</code> header.
+                    get the full envelope with an <code>X-rw3iss-Event</code> header.
                 </p>
                 <pre class="webhook-sample"><code>{SAMPLE_PAYLOAD}</code></pre>
             </details>

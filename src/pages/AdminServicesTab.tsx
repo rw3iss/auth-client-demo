@@ -3,8 +3,8 @@ import {
     useListM2MClients,
     useCreateM2MClient,
     useRevokeM2MClient,
-} from '@vendidit/auth-client/preact';
-import type { M2MClientRecord, CreateM2MClientResponse } from '@vendidit/auth-client';
+} from '@rw3iss/auth-client/preact';
+import type { M2MClientRecord, CreateM2MClientResponse } from '@rw3iss/auth-client';
 import { CopyButton } from '../infra/CopyButton.js';
 import { formatDate } from '../infra/format.js';
 

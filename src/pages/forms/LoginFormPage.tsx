@@ -1,9 +1,9 @@
-import { LoginForm } from '@vendidit/auth-client/preact/ui/forms';
-import { SsoButtonGroup } from '@vendidit/auth-client/preact/ui/atoms';
+import { LoginForm } from '@rw3iss/auth-client/preact/ui/forms';
+import { SsoButtonGroup } from '@rw3iss/auth-client/preact/ui/atoms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { LoginForm } from '@vendidit/auth-client/preact/ui/forms';
-import { SsoButtonGroup } from '@vendidit/auth-client/preact/ui/atoms';
+const code = `import { LoginForm } from '@rw3iss/auth-client/preact/ui/forms';
+import { SsoButtonGroup } from '@rw3iss/auth-client/preact/ui/atoms';
 
 export function SignInPage() {
   return (

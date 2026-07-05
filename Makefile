@@ -26,9 +26,9 @@ deploy-check: typecheck build
 clean:
 	rm -rf dist node_modules
 
-# SDK is a normal remote dependency now: @vendidit/auth-client +
-# @vendidit/auth-shared are pulled from github:Vendidit/*#main at install
+# SDK is a normal remote dependency now: @rw3iss/auth-client +
+# @rw3iss/auth-shared are pulled from github:rw3iss/*#main at install
 # (they commit their dist). To pick up new SDK code, re-resolve the ref:
-#   npm install @vendidit/auth-client@github:Vendidit/auth-client#main \
-#               @vendidit/auth-shared@github:Vendidit/auth-shared#main
+#   npm install @rw3iss/auth-client@github:rw3iss/auth-client#main \
+#               @rw3iss/auth-shared@github:rw3iss/auth-shared#main
 # then commit the updated package-lock.json. No vendoring, no local copy.

@@ -1,7 +1,7 @@
-import { MembersList } from '@vendidit/auth-client/preact/ui/forms';
+import { MembersList } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { MembersList } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { MembersList } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function OrgSettingsMembers() {
   return <MembersList />;  // uses active org from useOrg()

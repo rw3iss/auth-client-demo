@@ -1,4 +1,4 @@
-import type { NamespaceInfo } from '@vendidit/auth-client';
+import type { NamespaceInfo } from '@rw3iss/auth-client';
 
 /**
  * UserPoolsList — reusable read-only catalog of user pools with user

@@ -1,7 +1,7 @@
-import { OrgSettingsForm } from '@vendidit/auth-client/preact/ui/forms';
+import { OrgSettingsForm } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { OrgSettingsForm } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { OrgSettingsForm } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function SettingsPage() {
   return <OrgSettingsForm onSaved={() => toast('Saved')} />;

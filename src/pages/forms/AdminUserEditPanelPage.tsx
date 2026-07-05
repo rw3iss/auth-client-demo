@@ -1,7 +1,7 @@
-import { AdminUserEditPanel } from '@vendidit/auth-client/preact/ui/forms';
+import { AdminUserEditPanel } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { AdminUserEditPanel, RoleGate } from '@vendidit/auth-client/preact/ui';
+const code = `import { AdminUserEditPanel, RoleGate } from '@rw3iss/auth-client/preact/ui';
 
 export function AdminUserEditPage({ user, currentRoles }) {
   return (
@@ -21,7 +21,7 @@ export function AdminUserEditPage({ user, currentRoles }) {
 // integration is at /admin/users/:id below).
 const mockUser = {
     id: 'demo-user-id',
-    email: 'jane.doe@vendidit.com',
+    email: 'jane.doe@ryanweiss.net',
     first_name: 'Jane',
     last_name: 'Doe',
     display_name: 'Jane Doe',

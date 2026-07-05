@@ -4,7 +4,7 @@ import {
     SignInWithAppleButton,
     SignInWithMicrosoftButton,
     SignInWithGitHubButton,
-} from '@vendidit/auth-client/preact/ui/atoms';
+} from '@rw3iss/auth-client/preact/ui/atoms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
 const code = `import {
@@ -13,7 +13,7 @@ const code = `import {
   SignInWithMicrosoftButton,
   SignInWithGitHubButton,
   SsoButton,
-} from '@vendidit/auth-client/preact/ui/atoms';
+} from '@rw3iss/auth-client/preact/ui/atoms';
 
 export function Sample() {
   const redirectUrl = window.location.origin + '/auth/callback';

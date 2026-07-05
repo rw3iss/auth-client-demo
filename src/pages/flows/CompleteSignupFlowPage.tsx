@@ -1,7 +1,7 @@
-import { CompleteSignupFlow } from '@vendidit/auth-client/preact/ui/flows';
+import { CompleteSignupFlow } from '@rw3iss/auth-client/preact/ui/flows';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { CompleteSignupFlow } from '@vendidit/auth-client/preact/ui/flows';
+const code = `import { CompleteSignupFlow } from '@rw3iss/auth-client/preact/ui/flows';
 
 export function SignupRoute() {
   return <CompleteSignupFlow loginHref="/auth/login" />;

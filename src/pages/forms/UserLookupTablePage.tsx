@@ -1,7 +1,7 @@
-import { UserLookupTable } from '@vendidit/auth-client/preact/ui/forms';
+import { UserLookupTable } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { UserLookupTable } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { UserLookupTable } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function AdminLookup() {
   return <UserLookupTable />;

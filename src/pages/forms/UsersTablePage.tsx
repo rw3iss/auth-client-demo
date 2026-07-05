@@ -1,7 +1,7 @@
-import { UsersTable } from '@vendidit/auth-client/preact/ui/forms';
+import { UsersTable } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { UsersTable } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { UsersTable } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function AdminUsersPage() {
   return (

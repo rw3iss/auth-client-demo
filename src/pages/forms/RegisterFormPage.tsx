@@ -1,7 +1,7 @@
-import { RegisterForm } from '@vendidit/auth-client/preact/ui/forms';
+import { RegisterForm } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { RegisterForm } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { RegisterForm } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function SignUpPage() {
   return (

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { useListAllOrgs } from '@vendidit/auth-client/preact';
-import type { Organization } from '@vendidit/auth-client';
+import { useListAllOrgs } from '@rw3iss/auth-client/preact';
+import type { Organization } from '@rw3iss/auth-client';
 import { AdminPage } from '../infra/guards/AdminPage.js';
 
 /**

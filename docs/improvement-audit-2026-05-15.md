@@ -2,7 +2,7 @@
 
 ## 1. Summary
 
-- **Project**: `@vendidit/auth-client-demo`
+- **Project**: `@rw3iss/auth-client-demo`
 - **Working directory**: `/home/rw3iss/Sites/ven/new/auth/auth-client-demo`
 - **Stack**: Preact 10 + Vite + TypeScript, no CSS preprocessor (vanilla CSS w/ custom-property design tokens)
 - **Total findings**: 17 (UI: 4, styling: 7, architecture: 6)
@@ -167,7 +167,7 @@ The codebase is already well-organized — small (~1900 LOC under `src/`), singl
 
 **Pattern before**:
 ```tsx
-import { Foo } from '@vendidit/auth-client/preact/ui/forms';
+import { Foo } from '@rw3iss/auth-client/preact/ui/forms';
 import { findEntry } from '../../catalog.js';
 import { Breadcrumb } from '../../infra/Breadcrumb.js';
 import { DemoPanel } from '../../infra/DemoPanel.js';
@@ -189,7 +189,7 @@ export default function FooPage() {
 
 **Pattern after**:
 ```tsx
-import { Foo } from '@vendidit/auth-client/preact/ui/forms';
+import { Foo } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
 const code = `…`;

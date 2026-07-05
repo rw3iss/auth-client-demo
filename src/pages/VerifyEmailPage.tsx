@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { useVerifyEmail } from '@vendidit/auth-client/preact';
+import { useVerifyEmail } from '@rw3iss/auth-client/preact';
 import { AuthShell } from '../infra/AuthShell.js';
 
 /**

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { LoginForm, MagicLinkRequestForm } from '@vendidit/auth-client/preact/ui/forms';
-import { SsoButtonGroup } from '@vendidit/auth-client/preact/ui/atoms';
-import { useAppPolicy, useAuthReady, useIsAuthenticated } from '@vendidit/auth-client/preact';
+import { LoginForm, MagicLinkRequestForm } from '@rw3iss/auth-client/preact/ui/forms';
+import { SsoButtonGroup } from '@rw3iss/auth-client/preact/ui/atoms';
+import { useAppPolicy, useAuthReady, useIsAuthenticated } from '@rw3iss/auth-client/preact';
 import { demoConfig } from '../auth-client-config.js';
 import { AuthShell } from '../infra/AuthShell.js';
 import { GuestOnlyPage } from '../infra/guards/GuestOnlyPage.js';
@@ -17,7 +17,7 @@ import { GuestOnlyPage } from '../infra/guards/GuestOnlyPage.js';
  *   - <SsoButtonGroup> below the form (only renders if SSO is allowed).
  *
  * For the auth-client-demo specifically the auth-server policy is
- * "password only, @vendidit.com only", so SSO buttons hide and the
+ * "password only, @ryanweiss.net only", so SSO buttons hide and the
  * form shows a domain hint above the email field.
  */
 export function LoginPage() {
@@ -43,7 +43,7 @@ export function LoginPage() {
             <AuthShell>
                 <header class="demo-auth-header">
                     <h1>Sign in</h1>
-                    <p>Welcome back to the Vendidit auth-client demo.</p>
+                    <p>Welcome back to the rw3iss auth-client demo.</p>
                     {allowedDomains.length > 0 && (
                         <p class="demo-auth-hint">
                             This demo is restricted to <strong>{allowedDomains.map((d: string) => '@' + d).join(', ')}</strong> emails.

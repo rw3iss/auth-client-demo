@@ -1,7 +1,7 @@
-import { OrgCreateForm } from '@vendidit/auth-client/preact/ui/forms';
+import { OrgCreateForm } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { OrgCreateForm } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { OrgCreateForm } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function AdminNewOrgPage() {
   return (

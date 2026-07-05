@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { ProtectedRoute, RoleGate } from '@vendidit/auth-client/preact/ui/atoms';
+import { ProtectedRoute, RoleGate } from '@rw3iss/auth-client/preact/ui/atoms';
 
 /**
  * Admin-only page guard. Wraps the two-layer pattern used by every

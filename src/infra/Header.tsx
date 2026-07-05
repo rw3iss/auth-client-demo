@@ -4,7 +4,7 @@ import {
     GuestOnly,
     ProtectedRoute,
     RoleGate,
-} from '@vendidit/auth-client/preact/ui/atoms';
+} from '@rw3iss/auth-client/preact/ui/atoms';
 import { demoConfig } from '../auth-client-config.js';
 
 /**
@@ -32,7 +32,7 @@ export function Header() {
         <header class="demo-header">
             <div class="demo-header-left">
                 <div class="demo-header-brand">
-                    <a href="/">@vendidit/auth-client</a>
+                    <a href="/">@rw3iss/auth-client</a>
                     <span style={{ color: 'var(--color-text-dim)', marginLeft: 'var(--space-2)' }}>demo</span>
                 </div>
                 <span class="demo-header-pill" title={`Backing auth-server: ${demoConfig.apiBaseUrl}`}>

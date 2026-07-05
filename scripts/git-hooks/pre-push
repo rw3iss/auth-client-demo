@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vendidit auth-client-demo pre-push hook.
+# rw3iss auth-client-demo pre-push hook.
 # Runs typecheck + production build. Blocks the push if either fails.
 # Skip with: git push --no-verify  (don't, unless you really mean it)
 

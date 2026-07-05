@@ -1,7 +1,7 @@
-import { OrgRoleEditor } from '@vendidit/auth-client/preact/ui/forms';
+import { OrgRoleEditor } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { OrgRoleEditor } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { OrgRoleEditor } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function RolesPage() {
   return <OrgRoleEditor />;

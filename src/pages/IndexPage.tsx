@@ -1,6 +1,6 @@
 import { useEffect } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { useAuthReady, useIsAuthenticated } from '@vendidit/auth-client/preact';
+import { useAuthReady, useIsAuthenticated } from '@rw3iss/auth-client/preact';
 import { CATALOG_BY_TIER, TIER_META, entryHref } from '../catalog.js';
 import type { CatalogTier } from '../catalog.js';
 
@@ -12,7 +12,7 @@ import type { CatalogTier } from '../catalog.js';
  * so the index can never silently drift from the available pages.
  *
  * Gating: anonymous users get redirected to `/login`. The demo is a
- * Vendidit-internal tool, so we don't expose the catalog publicly.
+ * rw3iss-internal tool, so we don't expose the catalog publicly.
  */
 export function IndexPage() {
     const location = useLocation();
@@ -35,7 +35,7 @@ export function IndexPage() {
             <header class="demo-page-header">
                 <h1>Auth Client — feature catalog</h1>
                 <p>
-                    Every component, form, and flow shipped by <code>@vendidit/auth-client</code> + its Preact UI adapter,
+                    Every component, form, and flow shipped by <code>@rw3iss/auth-client</code> + its Preact UI adapter,
                     rendered live with copy-paste code. Browse the columns below — atoms, forms, then full flows. Each demo
                     page mounts the component against the configured auth server and includes the exact import + JSX needed
                     to drop it into your app.

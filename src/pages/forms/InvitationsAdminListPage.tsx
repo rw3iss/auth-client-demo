@@ -1,7 +1,7 @@
-import { InvitationsAdminList } from '@vendidit/auth-client/preact/ui/forms';
+import { InvitationsAdminList } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { InvitationsAdminList, InviteMemberForm } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { InvitationsAdminList, InviteMemberForm } from '@rw3iss/auth-client/preact/ui/forms';
 import { useState } from 'preact/hooks';
 
 export function InvitesPanel() {

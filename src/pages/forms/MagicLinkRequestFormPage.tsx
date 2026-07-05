@@ -1,7 +1,7 @@
-import { MagicLinkRequestForm } from '@vendidit/auth-client/preact/ui/forms';
+import { MagicLinkRequestForm } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { MagicLinkRequestForm } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { MagicLinkRequestForm } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function PasswordlessLogin() {
   return <MagicLinkRequestForm />;

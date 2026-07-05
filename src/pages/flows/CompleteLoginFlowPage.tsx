@@ -1,7 +1,7 @@
-import { CompleteLoginFlow } from '@vendidit/auth-client/preact/ui/flows';
+import { CompleteLoginFlow } from '@rw3iss/auth-client/preact/ui/flows';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { CompleteLoginFlow } from '@vendidit/auth-client/preact/ui/flows';
+const code = `import { CompleteLoginFlow } from '@rw3iss/auth-client/preact/ui/flows';
 
 export function LoginRoute() {
   return (

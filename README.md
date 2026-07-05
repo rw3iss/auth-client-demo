@@ -1,8 +1,8 @@
-# @vendidit/auth-client-demo
+# @rw3iss/auth-client-demo
 
-📚 **Full documentation**: [docs.auth.vendidit.com](https://docs.auth.vendidit.com/playground/overview/)
+📚 **Full documentation**: [docs.auth.ryanweiss.net](https://docs.auth.ryanweiss.net/playground/overview/)
 
-Live demo + feature catalog for [`@vendidit/auth-client`](https://github.com/Vendidit/auth-client) and its Preact UI components. Renders every atom, form, and end-to-end flow shipped by the SDK with a copy-paste code snippet next to each one.
+Live demo + feature catalog for [`@rw3iss/auth-client`](https://github.com/rw3iss/auth-client) and its Preact UI components. Renders every atom, form, and end-to-end flow shipped by the SDK with a copy-paste code snippet next to each one.
 
 Think of it as a Storybook for the auth SDK — but without Storybook. Just a small Preact app that serves as both the developer-facing reference and a continuously-exercised integration suite.
 
@@ -31,7 +31,7 @@ Point the demo at an auth-server via env (defaults to `http://localhost:8080/api
 
 ```sh
 # .env.local
-VITE_AUTH_SERVER_URL=https://auth.dev.vendidit.com
+VITE_AUTH_SERVER_URL=https://auth.dev.ryanweiss.net
 VITE_AUTH_APP_CODE=auth-client-demo
 ```
 
@@ -48,9 +48,9 @@ Output lands in `dist/`. Each demo page is lazy-loaded (Vite chunk-splits per dy
 
 ## Production deploy
 
-Live at **https://auth-demo.vendidit.com** — pointed at the production auth-server at `https://new-auth.vendidit.com/api/v1`.
+Live at **https://demo.auth.ryanweiss.net** — pointed at the production auth-server at `https://auth.ryanweiss.net/api/v1`.
 
-**Hosting:** static `dist/` files served by nginx on the `ven-misc` EC2 box (18.217.9.116). Files live at `/var/www/auth-demo.vendidit.com/`. TLS via Let's Encrypt (auto-renew via `certbot-renew.timer`). Nginx config: `/etc/nginx/conf.d/auth-demo.vendidit.com.conf`.
+**Hosting:** static `dist/` files served by nginx on the `ven-misc` EC2 box (18.217.9.116). Files live at `/var/www/demo.auth.ryanweiss.net/`. TLS via Let's Encrypt (auto-renew via `certbot-renew.timer`). Nginx config: `/etc/nginx/conf.d/demo.auth.ryanweiss.net.conf`.
 
 **Deploy flow:**
 
@@ -59,35 +59,35 @@ Live at **https://auth-demo.vendidit.com** — pointed at the production auth-se
    ```sh
    git checkout production && git merge --ff-only main && \
      git -c http.extraheader="Authorization: bearer $GH_TOKEN_WORK" \
-       push https://github.com/Vendidit/auth-client-demo.git production
+       push https://github.com/rw3iss/auth-client-demo.git production
    ```
 3. GitHub Actions (`.github/workflows/deploy-production.yml`) runs the gates and deploys:
    - **build-test** — `npm ci`, `npm run typecheck`, `npm run build` (with `VITE_AUTH_SERVER_URL` + `VITE_AUTH_APP_CODE` from repo secrets).
-   - **deploy** — rsync the built `dist/` to `/var/www/auth-demo.vendidit.com/` via SSH, then a smoke curl against the live URL.
+   - **deploy** — rsync the built `dist/` to `/var/www/demo.auth.ryanweiss.net/` via SSH, then a smoke curl against the live URL.
 
 A push to `production` that fails typecheck or build is rejected by the workflow and never reaches the server.
 
 **Manual deploy** (emergency, or while GH Actions is unavailable):
 
 ```sh
-VITE_AUTH_SERVER_URL=https://new-auth.vendidit.com \
+VITE_AUTH_SERVER_URL=https://auth.ryanweiss.net \
 VITE_AUTH_APP_CODE=auth-client-demo \
   npm run build
 rsync -avz --delete \
   -e "ssh -i ~/Sites/ven/_keys/dev-admins.pem" \
-  dist/ ec2-user@18.217.9.116:/var/www/auth-demo.vendidit.com/
+  dist/ ec2-user@18.217.9.116:/var/www/demo.auth.ryanweiss.net/
 ```
 
-**Required GitHub secrets** (`Vendidit/auth-client-demo` → Settings → Secrets and variables → Actions):
+**Required GitHub secrets** (`rw3iss/auth-client-demo` → Settings → Secrets and variables → Actions):
 
 | Secret | Value |
 |---|---|
 | `DEPLOY_SSH_KEY` | Contents of `~/Sites/ven/_keys/dev-admins.pem` |
 | `DEPLOY_HOST` | `18.217.9.116` |
 | `DEPLOY_USER` | `ec2-user` |
-| `VITE_AUTH_SERVER_URL` | `https://new-auth.vendidit.com/api/v1` |
+| `VITE_AUTH_SERVER_URL` | `https://auth.ryanweiss.net/api/v1` |
 | `VITE_AUTH_APP_CODE` | `auth-client-demo` |
-| `VENDIDIT_BOT_TOKEN` | PAT with `repo` scope on `Vendidit/*` (CI uses it to clone the sibling `@vendidit/auth-client` SDK at build time) |
+| `RW3ISS_BOT_TOKEN` | PAT with `repo` scope on `rw3iss/*` (CI uses it to clone the sibling `@rw3iss/auth-client` SDK at build time) |
 
 ## Pre-push hook
 
@@ -136,11 +136,11 @@ The index page reads from the same config, so the catalog can never silently dri
 
 | Tier | Purpose | Where it lives in the SDK |
 |---|---|---|
-| **Atoms** | Single-purpose primitives. Compose them when you need full layout control. | `@vendidit/auth-client/preact/ui/atoms` |
-| **Forms** | Multi-field, single-purpose views. Wire `onSuccess` / `onError` to navigate or toast. | `@vendidit/auth-client/preact/ui/forms` |
-| **Flows** | Full-screen, multi-step compositions. Drop straight into a route. | `@vendidit/auth-client/preact/ui/flows` |
+| **Atoms** | Single-purpose primitives. Compose them when you need full layout control. | `@rw3iss/auth-client/preact/ui/atoms` |
+| **Forms** | Multi-field, single-purpose views. Wire `onSuccess` / `onError` to navigate or toast. | `@rw3iss/auth-client/preact/ui/forms` |
+| **Flows** | Full-screen, multi-step compositions. Drop straight into a route. | `@rw3iss/auth-client/preact/ui/flows` |
 
-Or import everything from the top-level barrel: `@vendidit/auth-client/preact/ui`.
+Or import everything from the top-level barrel: `@rw3iss/auth-client/preact/ui`.
 
 ### Feature index
 
@@ -217,7 +217,7 @@ A `[data-theme="light"]` block in tokens.css shows the inverted palette — drop
 
 ## Other frameworks
 
-Today: Preact only. The same component patterns will land in `@vendidit/auth-client/{react,solid,vue}/ui` next; the framework adapters are already in place, just the UI components remain to be ported. The intent is identical APIs across all four — pick the one that matches your runtime.
+Today: Preact only. The same component patterns will land in `@rw3iss/auth-client/{react,solid,vue}/ui` next; the framework adapters are already in place, just the UI components remain to be ported. The intent is identical APIs across all four — pick the one that matches your runtime.
 
 ## Notes / caveats
 

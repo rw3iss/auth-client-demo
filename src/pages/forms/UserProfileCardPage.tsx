@@ -1,7 +1,7 @@
-import { UserProfileCard } from '@vendidit/auth-client/preact/ui/forms';
+import { UserProfileCard } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { UserProfileCard } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { UserProfileCard } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function ProfileWidget() {
   return <UserProfileCard showRoles />;

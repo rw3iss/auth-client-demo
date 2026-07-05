@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useLocation, useRoute } from 'preact-iso';
-import { AdminUserEditPanel, SessionsList } from '@vendidit/auth-client/preact/ui/forms';
+import { AdminUserEditPanel, SessionsList } from '@rw3iss/auth-client/preact/ui/forms';
 import {
     useGetUsersBulk,
     useAuth,
     useAdminRevokeUserSessions,
     useListUserRoles,
-} from '@vendidit/auth-client/preact';
-import type { LookupUserRecord } from '@vendidit/auth-client';
+} from '@rw3iss/auth-client/preact';
+import type { LookupUserRecord } from '@rw3iss/auth-client';
 import { AdminPage } from '../infra/guards/AdminPage.js';
 import { UserOrgsSection } from '../components/UserOrgsSection.js';
 import { UserPoolsSection } from '../components/UserPoolsSection.js';

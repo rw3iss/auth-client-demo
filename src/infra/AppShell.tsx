@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
-import { AuthProvider } from '@vendidit/auth-client/preact';
-import sdkPkg from '@vendidit/auth-client/package.json';
+import { AuthProvider } from '@rw3iss/auth-client/preact';
+import sdkPkg from '@rw3iss/auth-client/package.json';
 import { auth, demoConfig } from '../auth-client-config.js';
 import { Header } from './Header.js';
 
@@ -26,7 +26,7 @@ export function AppShell(props: { children: ComponentChildren }) {
                 <Header />
                 <main class="demo-main">{props.children}</main>
                 <footer class="demo-footer">
-                    <code>@vendidit/auth-client v{sdkVersion}</code>
+                    <code>@rw3iss/auth-client v{sdkVersion}</code>
                     {' · '}
                     <code>{demoConfig.apiBaseUrl}</code>
                     {' · '}

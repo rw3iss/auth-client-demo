@@ -5,8 +5,8 @@ import {
     useAdminRemoveOrgMember,
     useAdminSetOrgMemberRoles,
     useListAllOrgs,
-} from '@vendidit/auth-client/preact';
-import type { AdminUserOrgMembership, Organization } from '@vendidit/auth-client';
+} from '@rw3iss/auth-client/preact';
+import type { AdminUserOrgMembership, Organization } from '@rw3iss/auth-client';
 
 /**
  * UserOrgsSection — system_admin management of a user's organization

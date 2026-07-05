@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { GuestOnly } from '@vendidit/auth-client/preact/ui/atoms';
+import { GuestOnly } from '@rw3iss/auth-client/preact/ui/atoms';
 
 /**
  * Anonymous-only page guard. Signed-in users see a uniform

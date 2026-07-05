@@ -1,7 +1,7 @@
-import { InviteMemberForm } from '@vendidit/auth-client/preact/ui/forms';
+import { InviteMemberForm } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { InviteMemberForm } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { InviteMemberForm } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function InvitePanel() {
   return (

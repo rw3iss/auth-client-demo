@@ -1,7 +1,7 @@
-import { EmailVerificationNotice } from '@vendidit/auth-client/preact/ui/forms';
+import { EmailVerificationNotice } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { EmailVerificationNotice } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { EmailVerificationNotice } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function AfterSignup() {
   return <EmailVerificationNotice email="new@example.com" />;

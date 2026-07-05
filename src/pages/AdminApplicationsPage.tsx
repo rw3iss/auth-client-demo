@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { useListApps, useListNamespaces } from '@vendidit/auth-client/preact';
-import type { AppRecord, NamespaceInfo } from '@vendidit/auth-client';
+import { useListApps, useListNamespaces } from '@rw3iss/auth-client/preact';
+import type { AppRecord, NamespaceInfo } from '@rw3iss/auth-client';
 import { AdminPage } from '../infra/guards/AdminPage.js';
 import { AdminServicesTab } from './AdminServicesTab.js';
 import { UserPoolsList } from '../components/UserPoolsList.js';

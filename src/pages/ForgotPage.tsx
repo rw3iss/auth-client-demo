@@ -1,4 +1,4 @@
-import { CompletePasswordResetFlow } from '@vendidit/auth-client/preact/ui/flows';
+import { CompletePasswordResetFlow } from '@rw3iss/auth-client/preact/ui/flows';
 import { AuthShell } from '../infra/AuthShell.js';
 import { GuestOnlyPage } from '../infra/guards/GuestOnlyPage.js';
 

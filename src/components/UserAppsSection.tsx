@@ -4,8 +4,8 @@ import {
     useAdminGrantUserApp,
     useAdminRevokeUserApp,
     useListApps,
-} from '@vendidit/auth-client/preact';
-import type { AppRecord } from '@vendidit/auth-client';
+} from '@rw3iss/auth-client/preact';
+import type { AppRecord } from '@rw3iss/auth-client';
 
 /**
  * UserAppsSection — system_admin management of a user's application

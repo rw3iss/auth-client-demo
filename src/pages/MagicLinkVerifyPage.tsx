@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { useVerifyMagicLink } from '@vendidit/auth-client/preact';
+import { useVerifyMagicLink } from '@rw3iss/auth-client/preact';
 import { AuthShell } from '../infra/AuthShell.js';
 
 /**

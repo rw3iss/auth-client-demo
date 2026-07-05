@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
     useAdminListOrgMembers,
     useAdminSetOrgMemberRoles,
-} from '@vendidit/auth-client/preact';
-import type { OrgMemberRecord } from '@vendidit/auth-client';
+} from '@rw3iss/auth-client/preact';
+import type { OrgMemberRecord } from '@rw3iss/auth-client';
 
 /**
  * "Organization admin" card on /admin/organizations/:id — shows who

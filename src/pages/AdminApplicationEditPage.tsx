@@ -9,8 +9,8 @@ import {
     useListNamespaces,
     useListAllOrgs,
     useSsoProviders,
-} from '@vendidit/auth-client/preact';
-import type { AppRecord, NamespaceInfo, Organization } from '@vendidit/auth-client';
+} from '@rw3iss/auth-client/preact';
+import type { AppRecord, NamespaceInfo, Organization } from '@rw3iss/auth-client';
 import { PoolSearchInput } from '../components/PoolSearchInput.js';
 import { PoolChips } from '../components/PoolChips.js';
 import { WebhooksEditor } from '../components/WebhooksEditor.js';
@@ -333,7 +333,7 @@ export function AdminApplicationEditPage() {
                                 <input
                                     class="vauth-input"
                                     value={app.frontend_url ?? ''}
-                                    placeholder="https://auction-next.vendidit.com"
+                                    placeholder="https://auction-next.ryanweiss.net"
                                     onInput={(e) => update('frontend_url', (e.target as HTMLInputElement).value || null)}
                                 />
                                 <p class="demo-hint">

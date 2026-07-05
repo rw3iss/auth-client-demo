@@ -1,7 +1,7 @@
-import { CompleteAccountSecurityFlow } from '@vendidit/auth-client/preact/ui/flows';
+import { CompleteAccountSecurityFlow } from '@rw3iss/auth-client/preact/ui/flows';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { CompleteAccountSecurityFlow } from '@vendidit/auth-client/preact/ui/flows';
+const code = `import { CompleteAccountSecurityFlow } from '@rw3iss/auth-client/preact/ui/flows';
 
 export function SecurityRoute() {
   return <CompleteAccountSecurityFlow />;

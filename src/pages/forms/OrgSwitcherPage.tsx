@@ -1,7 +1,7 @@
-import { OrgSwitcher } from '@vendidit/auth-client/preact/ui/forms';
+import { OrgSwitcher } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { OrgSwitcher } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { OrgSwitcher } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function HeaderOrgSelector() {
   return <OrgSwitcher onSwitch={(org) => console.log('switched to', org.name)} />;

@@ -1,7 +1,7 @@
-import { SessionsList } from '@vendidit/auth-client/preact/ui/forms';
+import { SessionsList } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { SessionsList } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { SessionsList } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function ActiveSessions() {
   return <SessionsList />;

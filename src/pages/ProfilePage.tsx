@@ -5,14 +5,14 @@ import {
     SessionsList,
     InvitationsList,
     DeleteAccountForm,
-} from '@vendidit/auth-client/preact/ui/forms';
+} from '@rw3iss/auth-client/preact/ui/forms';
 import {
     ProtectedRoute,
     LogoutAllButton,
     TokenExpiryCountdown,
-} from '@vendidit/auth-client/preact/ui/atoms';
-import { useAuth } from '@vendidit/auth-client/preact';
-import { roleLabel } from '@vendidit/auth-client';
+} from '@rw3iss/auth-client/preact/ui/atoms';
+import { useAuth } from '@rw3iss/auth-client/preact';
+import { roleLabel } from '@rw3iss/auth-client';
 
 /**
  * /profile — gated to authenticated users. Composes SDK components

@@ -1,7 +1,7 @@
-import { TwoFactorDisableForm } from '@vendidit/auth-client/preact/ui/forms';
+import { TwoFactorDisableForm } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { TwoFactorDisableForm } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { TwoFactorDisableForm } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function Disable2FA() {
   return <TwoFactorDisableForm />;

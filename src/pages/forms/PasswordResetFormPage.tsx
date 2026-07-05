@@ -1,7 +1,7 @@
-import { PasswordResetForm } from '@vendidit/auth-client/preact/ui/forms';
+import { PasswordResetForm } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { PasswordResetForm } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { PasswordResetForm } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function ResetRoute() {
   const token = new URLSearchParams(location.search).get('token') ?? '';

@@ -1,8 +1,8 @@
-import { InvitationAcceptCard } from '@vendidit/auth-client/preact/ui/forms';
-import type { InvitationRecord } from '@vendidit/auth-client';
+import { InvitationAcceptCard } from '@rw3iss/auth-client/preact/ui/forms';
+import type { InvitationRecord } from '@rw3iss/auth-client';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { InvitationAcceptCard } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { InvitationAcceptCard } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function AcceptRoute({ invitation }) {
   return (

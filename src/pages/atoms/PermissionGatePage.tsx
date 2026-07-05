@@ -1,7 +1,7 @@
-import { PermissionGate } from '@vendidit/auth-client/preact/ui/atoms';
+import { PermissionGate } from '@rw3iss/auth-client/preact/ui/atoms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { PermissionGate } from '@vendidit/auth-client/preact/ui/atoms';
+const code = `import { PermissionGate } from '@rw3iss/auth-client/preact/ui/atoms';
 
 export function InviteButton() {
   return (

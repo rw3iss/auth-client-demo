@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
-import { UsersTable } from '@vendidit/auth-client/preact/ui/forms';
+import { UsersTable } from '@rw3iss/auth-client/preact/ui/forms';
 import {
     useListAllOrgs,
     useListApps,
-} from '@vendidit/auth-client/preact';
+} from '@rw3iss/auth-client/preact';
 import type {
     LookupUserRecord,
     Organization,
     AppRecord,
-} from '@vendidit/auth-client';
+} from '@rw3iss/auth-client';
 import { AdminPage } from '../infra/guards/AdminPage.js';
 
 /**

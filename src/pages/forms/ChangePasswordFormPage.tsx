@@ -1,7 +1,7 @@
-import { ChangePasswordForm } from '@vendidit/auth-client/preact/ui/forms';
+import { ChangePasswordForm } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { ChangePasswordForm } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { ChangePasswordForm } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function SecurityPage() {
   return <ChangePasswordForm onSuccess={showToast} />;

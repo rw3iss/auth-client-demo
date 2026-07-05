@@ -20,8 +20,8 @@ jobs:
         with:
           path: auth-client-demo
 
-      # @vendidit/auth-client + auth-shared are normal remote deps
-      # (github:Vendidit/*#main; they commit their dist). npm fetches them
+      # @rw3iss/auth-client + auth-shared are normal remote deps
+      # (github:rw3iss/*#main; they commit their dist). npm fetches them
       # at install — no vendoring, no sibling clone. Private-repo access
       # uses the org-level GH_PAT.
       - name: Auth for private github deps
@@ -52,7 +52,7 @@ jobs:
         # otherwise silently override .env.production with empty string,
         # which is how we shipped the localhost URL to prod on 2026-05-15.
         env:
-          VITE_AUTH_SERVER_URL: ${{ secrets.VITE_AUTH_SERVER_URL || 'https://new-auth.vendidit.com' }}
+          VITE_AUTH_SERVER_URL: ${{ secrets.VITE_AUTH_SERVER_URL || 'https://auth.ryanweiss.net' }}
           VITE_AUTH_APP_CODE: ${{ secrets.VITE_AUTH_APP_CODE || 'auth-client-demo' }}
         run: npm run build
 
@@ -87,20 +87,20 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
-      - name: Rsync dist → /var/www/auth-demo.vendidit.com
+      - name: Rsync dist → /var/www/demo.auth.ryanweiss.net
         env:
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
-            dist/ "$DEPLOY_USER@$DEPLOY_HOST:/var/www/auth-demo.vendidit.com/"
+            dist/ "$DEPLOY_USER@$DEPLOY_HOST:/var/www/demo.auth.ryanweiss.net/"
 
       - name: Smoke-test
         run: |
           set -e
-          status=$(curl -sS -o /dev/null -w '%{http_code}' https://auth-demo.vendidit.com/)
+          status=$(curl -sS -o /dev/null -w '%{http_code}' https://demo.auth.ryanweiss.net/)
           echo "HTTP $status"
           test "$status" = "200"
-          curl -sS https://auth-demo.vendidit.com/ | grep -q "<div id=\"app\">"
+          curl -sS https://demo.auth.ryanweiss.net/ | grep -q "<div id=\"app\">"
           echo "smoke OK"

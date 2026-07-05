@@ -1,4 +1,4 @@
-import { AuditLogTable } from '@vendidit/auth-client/preact/ui/forms';
+import { AuditLogTable } from '@rw3iss/auth-client/preact/ui/forms';
 import { AdminPage } from '../infra/guards/AdminPage.js';
 
 /**

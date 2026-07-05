@@ -1,7 +1,7 @@
-import { TwoFactorEnrollment } from '@vendidit/auth-client/preact/ui/forms';
+import { TwoFactorEnrollment } from '@rw3iss/auth-client/preact/ui/forms';
 import { createDemoPage } from '../../infra/createDemoPage.js';
 
-const code = `import { TwoFactorEnrollment } from '@vendidit/auth-client/preact/ui/forms';
+const code = `import { TwoFactorEnrollment } from '@rw3iss/auth-client/preact/ui/forms';
 
 export function Setup2FAPage() {
   return <TwoFactorEnrollment onComplete={showSuccessToast} />;
