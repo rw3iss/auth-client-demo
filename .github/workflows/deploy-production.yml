@@ -1,0 +1,106 @@
+name: Deploy production
+
+on:
+  push:
+    branches: [production]
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  build-test:
+    name: Typecheck + build
+    runs-on: ubuntu-latest
+    outputs:
+      artifact: ${{ steps.up.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: auth-client-demo
+
+      # @vendidit/auth-client + auth-shared are normal remote deps
+      # (github:Vendidit/*#main; they commit their dist). npm fetches them
+      # at install — no vendoring, no sibling clone. Private-repo access
+      # uses the org-level GH_PAT.
+      - name: Auth for private github deps
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.GH_PAT }}@github.com/".insteadOf "https://github.com/"
+          git config --global url."https://x-access-token:${{ secrets.GH_PAT }}@github.com/".insteadOf "ssh://git@github.com/"
+          git config --global url."https://x-access-token:${{ secrets.GH_PAT }}@github.com/".insteadOf "git@github.com:"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: auth-client-demo/package-lock.json
+
+      - name: Install demo deps
+        working-directory: auth-client-demo
+        run: npm ci --ignore-scripts
+
+
+      - name: Typecheck
+        working-directory: auth-client-demo
+        run: npm run typecheck
+
+      - name: Build
+        working-directory: auth-client-demo
+        # Secret values override .env.production when set; otherwise the
+        # || fallback supplies the live defaults. An empty secret would
+        # otherwise silently override .env.production with empty string,
+        # which is how we shipped the localhost URL to prod on 2026-05-15.
+        env:
+          VITE_AUTH_SERVER_URL: ${{ secrets.VITE_AUTH_SERVER_URL || 'https://new-auth.vendidit.com' }}
+          VITE_AUTH_APP_CODE: ${{ secrets.VITE_AUTH_APP_CODE || 'auth-client-demo' }}
+        run: npm run build
+
+      - name: Upload dist artifact
+        id: up
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: auth-client-demo/dist
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: Rsync to ven-misc
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Rsync dist → /var/www/auth-demo.vendidit.com
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            dist/ "$DEPLOY_USER@$DEPLOY_HOST:/var/www/auth-demo.vendidit.com/"
+
+      - name: Smoke-test
+        run: |
+          set -e
+          status=$(curl -sS -o /dev/null -w '%{http_code}' https://auth-demo.vendidit.com/)
+          echo "HTTP $status"
+          test "$status" = "200"
+          curl -sS https://auth-demo.vendidit.com/ | grep -q "<div id=\"app\">"
+          echo "smoke OK"

@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+.env.local
+.vite
+
+# Vendored SDK dist must be committed (CI uses it directly).
+!vendor/auth-client/dist
+!vendor/auth-client/dist/**
+!vendor/auth-shared/dist
+!vendor/auth-shared/dist/**

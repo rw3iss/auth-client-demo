@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Vendidit auth-client-demo pre-push hook.
+# Runs typecheck + production build. Blocks the push if either fails.
+# Skip with: git push --no-verify  (don't, unless you really mean it)
+
+set -e
+
+# Allow override via env so CI / docs / chore pushes can skip the slow build.
+if [ "${SKIP_PREPUSH:-}" = "1" ]; then
+    echo "[pre-push] SKIP_PREPUSH=1 — skipping checks"
+    exit 0
+fi
+
+# Only run if there are JS/TS/config changes between local HEAD and remote.
+# This keeps doc-only pushes fast. If we can't compute the diff, run the full check.
+remote="$1"
+url="$2"
+changed=""
+while read local_ref local_sha remote_ref remote_sha; do
+    if [ "$local_sha" = "0000000000000000000000000000000000000000" ]; then
+        continue # deletion
+    fi
+    if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
+        range="$local_sha"
+        diff_range="$local_sha"
+    else
+        diff_range="$remote_sha..$local_sha"
+    fi
+    files=$(git diff --name-only $diff_range 2>/dev/null || echo "")
+    if echo "$files" | grep -Eq '\.(ts|tsx|js|mjs|cjs|json|html|css)$|^package(-lock)?\.json$|^vite\.config\.|^tsconfig'; then
+        changed="yes"
+    fi
+done
+
+if [ -z "$changed" ]; then
+    echo "[pre-push] no JS/TS/config changes — skipping build"
+    exit 0
+fi
+
+cd "$(git rev-parse --show-toplevel)"
+
+echo "[pre-push] running typecheck…"
+npm run typecheck
+
+echo "[pre-push] running production build…"
+npm run build
+
+echo "[pre-push] OK"
