@@ -14,9 +14,9 @@ import type { AdminUserOrgMembership, Organization } from '@rw3iss/auth-client';
  * organization-scoped role (editable here), remove (confirmed), and an
  * add-to-org dropdown of every org the user isn't already in.
  *
- * Org-scoped roles (org_admin, seller, buyer, …) can only be assigned
+ * Org-scoped roles (org_admin, org_manager, …) can only be assigned
  * within an organization — the base-roles picker above rejects them. So
- * this is where you grant a user e.g. the `buyer` role for a given org.
+ * this is where you grant a user e.g. the `org_manager` role for a given org.
  */
 
 /** The seeded org-scoped roles (server `is_org_role = true`). A member
@@ -25,8 +25,6 @@ import type { AdminUserOrgMembership, Organization } from '@rw3iss/auth-client';
 const ORG_ROLE_OPTIONS: ReadonlyArray<{ code: string; label: string }> = [
     { code: 'org_admin', label: 'Org Admin' },
     { code: 'org_manager', label: 'Org Manager' },
-    { code: 'seller', label: 'Seller' },
-    { code: 'buyer', label: 'Buyer' },
     { code: 'org_member', label: 'Org Member' },
 ];
 

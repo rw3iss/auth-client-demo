@@ -477,7 +477,7 @@ export function AdminApplicationEditPage() {
                                     <p class="demo-hint">
                                         Org role granted to auto-provisioned users in the <strong>Default
                                         organization</strong> above. Must be an existing org-scoped role
-                                        (e.g. <code>seller</code>, <code>buyer</code>, <code>org_admin</code>,
+                                        (e.g. <code>org_admin</code>,
                                         <code>org_manager</code>, <code>org_member</code>). Requires a default
                                         organization; the server rejects an unknown or platform role. Empty =
                                         <code>org_member</code>.
