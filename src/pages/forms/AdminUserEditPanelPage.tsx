@@ -21,7 +21,7 @@ export function AdminUserEditPage({ user, currentRoles }) {
 // integration is at /admin/users/:id below).
 const mockUser = {
     id: 'demo-user-id',
-    email: 'jane.doe@ryanweiss.net',
+    email: 'jane.doe@rw3iss.com',
     first_name: 'Jane',
     last_name: 'Doe',
     display_name: 'Jane Doe',

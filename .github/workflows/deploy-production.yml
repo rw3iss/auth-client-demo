@@ -52,7 +52,7 @@ jobs:
         # otherwise silently override .env.production with empty string,
         # which is how we shipped the localhost URL to prod on 2026-05-15.
         env:
-          VITE_AUTH_SERVER_URL: ${{ secrets.VITE_AUTH_SERVER_URL || 'https://auth.ryanweiss.net' }}
+          VITE_AUTH_SERVER_URL: ${{ secrets.VITE_AUTH_SERVER_URL || 'https://auth.rw3iss.com' }}
           VITE_AUTH_APP_CODE: ${{ secrets.VITE_AUTH_APP_CODE || 'auth-client-demo' }}
         run: npm run build
 
@@ -66,7 +66,7 @@ jobs:
           if-no-files-found: error
 
   deploy:
-    name: Rsync to ven-misc
+    name: Rsync to new server
     needs: build-test
     runs-on: ubuntu-latest
     steps:
@@ -87,20 +87,20 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
-      - name: Rsync dist → /var/www/demo.auth.ryanweiss.net
+      - name: Rsync dist → /var/www/auth-demo.rw3iss.com
         env:
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
-            dist/ "$DEPLOY_USER@$DEPLOY_HOST:/var/www/demo.auth.ryanweiss.net/"
+            dist/ "$DEPLOY_USER@$DEPLOY_HOST:/var/www/auth-demo.rw3iss.com/dist/"
 
       - name: Smoke-test
         run: |
           set -e
-          status=$(curl -sS -o /dev/null -w '%{http_code}' https://demo.auth.ryanweiss.net/)
+          status=$(curl -sS -o /dev/null -w '%{http_code}' https://auth-demo.rw3iss.com/)
           echo "HTTP $status"
           test "$status" = "200"
-          curl -sS https://demo.auth.ryanweiss.net/ | grep -q "<div id=\"app\">"
+          curl -sS https://auth-demo.rw3iss.com/ | grep -q "<div id=\"app\">"
           echo "smoke OK"

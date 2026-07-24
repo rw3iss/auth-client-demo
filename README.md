@@ -1,6 +1,6 @@
 # @rw3iss/auth-client-demo
 
-📚 **Full documentation**: [docs.auth.ryanweiss.net](https://docs.auth.ryanweiss.net/playground/overview/)
+📚 **Full documentation**: [auth-docs.rw3iss.com](https://auth-docs.rw3iss.com/playground/overview/)
 
 Live demo + feature catalog for [`@rw3iss/auth-client`](https://github.com/rw3iss/auth-client) and its Preact UI components. Renders every atom, form, and end-to-end flow shipped by the SDK with a copy-paste code snippet next to each one.
 
@@ -31,7 +31,7 @@ Point the demo at an auth-server via env (defaults to `http://localhost:8080/api
 
 ```sh
 # .env.local
-VITE_AUTH_SERVER_URL=https://auth.dev.ryanweiss.net
+VITE_AUTH_SERVER_URL=https://auth.rw3iss.com
 VITE_AUTH_APP_CODE=auth-client-demo
 ```
 
@@ -48,9 +48,9 @@ Output lands in `dist/`. Each demo page is lazy-loaded (Vite chunk-splits per dy
 
 ## Production deploy
 
-Live at **https://demo.auth.ryanweiss.net** — pointed at the production auth-server at `https://auth.ryanweiss.net/api/v1`.
+Live at **https://auth-demo.rw3iss.com** — pointed at the production auth-server at `https://auth.rw3iss.com/api/v1`.
 
-**Hosting:** static `dist/` files served by nginx on the `ven-misc` EC2 box (18.217.9.116). Files live at `/var/www/demo.auth.ryanweiss.net/`. TLS via Let's Encrypt (auto-renew via `certbot-renew.timer`). Nginx config: `/etc/nginx/conf.d/demo.auth.ryanweiss.net.conf`.
+**Hosting:** static `dist/` files served by nginx on the `ven-misc` EC2 box (18.217.9.116). Files live at `/var/www/auth-demo.rw3iss.com/`. TLS via Let's Encrypt (auto-renew via `certbot-renew.timer`). Nginx config: `/etc/nginx/conf.d/auth-demo.rw3iss.com.conf`.
 
 **Deploy flow:**
 
@@ -63,19 +63,19 @@ Live at **https://demo.auth.ryanweiss.net** — pointed at the production auth-s
    ```
 3. GitHub Actions (`.github/workflows/deploy-production.yml`) runs the gates and deploys:
    - **build-test** — `npm ci`, `npm run typecheck`, `npm run build` (with `VITE_AUTH_SERVER_URL` + `VITE_AUTH_APP_CODE` from repo secrets).
-   - **deploy** — rsync the built `dist/` to `/var/www/demo.auth.ryanweiss.net/` via SSH, then a smoke curl against the live URL.
+   - **deploy** — rsync the built `dist/` to `/var/www/auth-demo.rw3iss.com/` via SSH, then a smoke curl against the live URL.
 
 A push to `production` that fails typecheck or build is rejected by the workflow and never reaches the server.
 
 **Manual deploy** (emergency, or while GH Actions is unavailable):
 
 ```sh
-VITE_AUTH_SERVER_URL=https://auth.ryanweiss.net \
+VITE_AUTH_SERVER_URL=https://auth.rw3iss.com \
 VITE_AUTH_APP_CODE=auth-client-demo \
   npm run build
 rsync -avz --delete \
   -e "ssh -i ~/Sites/ven/_keys/dev-admins.pem" \
-  dist/ ec2-user@18.217.9.116:/var/www/demo.auth.ryanweiss.net/
+  dist/ ec2-user@18.217.9.116:/var/www/auth-demo.rw3iss.com/
 ```
 
 **Required GitHub secrets** (`rw3iss/auth-client-demo` → Settings → Secrets and variables → Actions):
@@ -85,7 +85,7 @@ rsync -avz --delete \
 | `DEPLOY_SSH_KEY` | Contents of `~/Sites/ven/_keys/dev-admins.pem` |
 | `DEPLOY_HOST` | `18.217.9.116` |
 | `DEPLOY_USER` | `ec2-user` |
-| `VITE_AUTH_SERVER_URL` | `https://auth.ryanweiss.net/api/v1` |
+| `VITE_AUTH_SERVER_URL` | `https://auth.rw3iss.com/api/v1` |
 | `VITE_AUTH_APP_CODE` | `auth-client-demo` |
 | `RW3ISS_BOT_TOKEN` | PAT with `repo` scope on `rw3iss/*` (CI uses it to clone the sibling `@rw3iss/auth-client` SDK at build time) |
 

@@ -4,13 +4,13 @@
  * Configurable via Vite env vars (build-time, not runtime — Vite
  * inlines `import.meta.env.VITE_*` at build):
  *   - `VITE_AUTH_SERVER_URL` — auth-server origin (e.g.
- *     `https://auth.ryanweiss.net`); `/api/v1` is appended.
+ *     `https://auth.rw3iss.com`); `/api/v1` is appended.
  *   - `VITE_AUTH_APP_CODE` — defaults to "auth-client-demo"
  *
  * Default origin is chosen by build mode so that a forgotten env
  * doesn't accidentally point the live site at localhost:
  *
- *   - PROD build (`npm run build`)  → https://auth.ryanweiss.net
+ *   - PROD build (`npm run build`)  → https://auth.rw3iss.com
  *   - DEV build (`npm run dev`)     → http://localhost:8080
  *
  * `.env.production` and `.env.development` set the env var explicitly
@@ -19,7 +19,7 @@
 import { createAuthClient } from '@rw3iss/auth-client';
 
 const isProd = import.meta.env.PROD;
-const defaultServerUrl = isProd ? 'https://auth.ryanweiss.net' : 'http://localhost:8080';
+const defaultServerUrl = isProd ? 'https://auth.rw3iss.com' : 'http://localhost:8080';
 
 const serverUrl = import.meta.env.VITE_AUTH_SERVER_URL || defaultServerUrl;
 const apiBaseUrl = `${serverUrl.replace(/\/+$/, '')}/api/v1`;
