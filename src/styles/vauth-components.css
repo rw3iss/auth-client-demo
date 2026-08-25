@@ -1,7 +1,18 @@
 /* @rw3iss/auth-client/preact/ui — component styles. Class names
  * match those emitted by the components. Everything is themed via
  * the `--vauth-*` and `--color-*` CSS variables in tokens.css, so
- * consumers can re-theme without touching this file. */
+ * consumers can re-theme without touching this file.
+ *
+ * VERBATIM MIRROR of `@rw3iss/auth-client/src/styles/components.css`.
+ * The demo keeps its own copy so index.html can <link> it directly and
+ * so a reader can see the whole SDK surface in one file — but it is a
+ * COPY, not a fork. Re-sync it whenever the SDK ships new components:
+ *
+ *   cp node_modules/@rw3iss/auth-client/src/styles/components.css \
+ *      src/styles/vauth-components.css
+ *
+ * (Skipping that step is how the provider-identity components landed
+ * unstyled: the classes existed, the rules did not.) */
 
 /* ─── Buttons ─────────────────────────────────────────────────────── */
 .vauth-btn {
@@ -45,7 +56,7 @@
 .vauth-btn-sm { padding: 6px 10px; font-size: var(--font-size-sm); }
 
 /* ─── Inputs / form fields ────────────────────────────────────────── */
-.vauth-form { display: flex; flex-direction: column; gap: var(--space-4); }
+.vauth-form { display: flex; flex-direction: column; gap: var(--space-4); width: 100%; }
 .vauth-field { display: flex; flex-direction: column; gap: var(--space-2); }
 .vauth-field-row { display: flex; gap: var(--space-3); }
 .vauth-field-row .vauth-field { flex: 1; }
@@ -77,6 +88,18 @@
     outline: none;
     border-color: var(--vauth-color-primary);
     box-shadow: 0 0 0 3px rgba(91, 141, 239, 0.15);
+}
+.vauth-field input::placeholder, .vauth-input::placeholder { color: var(--color-text-dim); }
+/* Native select arrow + dark-on-light readability follow the theme. */
+.vauth-field select, .vauth-input { color-scheme: light dark; }
+/* Checkbox / radio: themed accent, not stretched by the full-width rule above. */
+.vauth-field input[type="checkbox"],
+.vauth-field input[type="radio"],
+input[type="checkbox"].vauth-input,
+input[type="radio"].vauth-input {
+    width: auto;
+    padding: 0;
+    accent-color: var(--vauth-color-primary);
 }
 .vauth-field-inline { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-sm); color: var(--vauth-color-text-muted); }
 .vauth-2fa-code-input { font-size: var(--font-size-xl); letter-spacing: 4px; text-align: center; max-width: 200px; }
@@ -152,6 +175,10 @@
     z-index: 100;
 }
 .vauth-user-menu-identity { padding: var(--space-2) var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); margin-bottom: var(--space-3); }
+/* Interactive identity (click name → profile): button/anchor reset + hover. */
+.vauth-user-menu-identity-link { display: block; width: 100%; text-align: left; background: none; border-width: 0 0 1px 0; border-bottom: 1px solid var(--color-border); border-radius: var(--vauth-radius-sm, 6px); color: inherit; font: inherit; cursor: pointer; text-decoration: none; transition: background-color 140ms ease; }
+.vauth-user-menu-identity-link:hover { background-color: var(--vauth-color-surface-hover, rgba(127,127,127,0.08)); }
+.vauth-user-menu-identity-link:focus-visible { outline: 2px solid var(--vauth-color-primary, currentColor); outline-offset: 2px; }
 .vauth-user-menu-name { font-weight: 600; font-size: var(--font-size-base); }
 .vauth-user-menu-email { font-size: var(--font-size-xs); color: var(--vauth-color-text-muted); }
 .vauth-user-menu-org { font-size: var(--font-size-xs); color: var(--vauth-color-text-muted); margin-top: 4px; }
@@ -186,6 +213,122 @@
 }
 .vauth-sso-dark:hover:not(:disabled) { background: var(--color-sso-dark-hover); }
 .vauth-sso-group { display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* ─── Provider identity (this deployment's own brand) ─────────────────
+ *
+ * <SignInWithProvider> wraps its button in `.vauth-provider-fit`, a
+ * size container. The label swaps to the short name below 200px and
+ * disappears below 120px — a CONTAINER query, not a media query,
+ * because the button is usually inside a narrow embedded widget rather
+ * than on a narrow screen.
+ *
+ * When the component measures instead (container queries unsupported,
+ * or custom breakpoints passed) it writes `data-fit` on the wrapper,
+ * and the @container rules below are scoped to `:not([data-fit])` so
+ * exactly ONE mechanism is ever in charge.
+ */
+.vauth-provider-fit {
+    container-type: inline-size;
+    display: block;
+    width: 100%;
+}
+.vauth-provider-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: var(--vauth-radius);
+    padding: 10px 16px;
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    font-family: inherit;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-elev);
+    color: var(--vauth-color-text);
+    transition: filter 120ms ease, background 120ms ease;
+}
+.vauth-provider-btn:hover:not(:disabled) { background: var(--color-bg-hover); }
+.vauth-provider-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.vauth-provider-btn:focus-visible {
+    outline: var(--outline-focus, 2px solid var(--vauth-color-primary));
+    outline-offset: var(--outline-focus-offset, 2px);
+}
+/* `color` carries the provider's own brand colors as inline styles, so
+ * the hover tweak has to be color-agnostic. */
+.vauth-provider-btn-color:hover:not(:disabled) { filter: brightness(1.08); background: inherit; }
+.vauth-provider-btn-dark {
+    background: var(--color-sso-dark-bg);
+    color: #ffffff;
+    border-color: var(--color-sso-dark-border);
+}
+.vauth-provider-btn-dark:hover:not(:disabled) { background: var(--color-sso-dark-hover); }
+.vauth-provider-btn-sm { padding: 6px 12px; font-size: var(--font-size-sm); gap: 8px; }
+.vauth-provider-btn-lg { padding: 14px 20px; font-size: var(--font-size-md); gap: 12px; }
+.vauth-provider-btn-icon { flex: 0 0 auto; }
+.vauth-provider-btn-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+/* Full label is the default; the short one is the exception. */
+.vauth-provider-btn-label-short { display: none; }
+
+/* Measured path — the component decided. */
+.vauth-provider-fit[data-fit="short"] .vauth-provider-btn-label-full { display: none; }
+.vauth-provider-fit[data-fit="short"] .vauth-provider-btn-label-short { display: inline; }
+.vauth-provider-fit[data-fit="icon"] .vauth-provider-btn-label { display: none; }
+.vauth-provider-fit[data-fit="icon"] .vauth-provider-btn { padding-left: 10px; padding-right: 10px; }
+
+/* CSS path — only when the component left `data-fit` off. */
+@container (max-width: 200px) {
+    .vauth-provider-fit:not([data-fit]) .vauth-provider-btn-label-full { display: none; }
+    .vauth-provider-fit:not([data-fit]) .vauth-provider-btn-label-short { display: inline; }
+}
+@container (max-width: 120px) {
+    .vauth-provider-fit:not([data-fit]) .vauth-provider-btn-label { display: none; }
+    .vauth-provider-fit:not([data-fit]) .vauth-provider-btn { padding-left: 10px; padding-right: 10px; }
+}
+
+/* Icon + monogram fallback (used by the button AND the form header). */
+.vauth-provider-icon {
+    display: inline-block;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+.vauth-provider-icon-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-hover);
+    color: var(--vauth-color-text-muted);
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Branded header on the auth forms. */
+.vauth-provider-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+.vauth-provider-brand-stacked { flex-direction: column; text-align: center; }
+.vauth-provider-brand-inline { flex-direction: row; }
+.vauth-provider-brand-name {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--vauth-color-text);
+    margin: 0;
+}
+.vauth-provider-brand-tagline {
+    font-size: var(--font-size-sm);
+    color: var(--vauth-color-text-muted);
+}
 
 /* Menu-row link — used for items that live inside <UserMenu>'s
  * `extra` slot, where an anchor needs to span the row like a
@@ -370,24 +513,9 @@
 
 /* ─── Users table (admin) ─────────────────────────────────────────── */
 .vauth-users-table { display: flex; flex-direction: column; gap: var(--space-3); }
-/* Single-row header strip: search + optional filter slot + count.
- * All inline on one row at desktop widths; wraps gracefully on narrow
- * viewports. Count is pushed to the right via margin-left:auto so it
- * always hugs the trailing edge even when the filter slot is absent. */
-.vauth-users-table-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    flex-wrap: wrap;
-}
-.vauth-users-table-search { flex: 1 1 220px; min-width: 180px; max-width: 320px; }
-.vauth-users-table-filters { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
-.vauth-users-table-count {
-    margin-left: auto;
-    color: var(--vauth-color-text-muted);
-    font-size: var(--font-size-sm);
-    white-space: nowrap;
-}
+.vauth-users-table-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.vauth-users-table-header input { max-width: 320px; }
+.vauth-users-table-count { color: var(--vauth-color-text-muted); font-size: var(--font-size-sm); }
 .vauth-users-table table { width: 100%; border-collapse: collapse; }
 .vauth-users-table th, .vauth-users-table td { text-align: left; padding: var(--space-3) var(--space-2); border-bottom: 1px solid var(--color-border); font-size: var(--font-size-sm); }
 .vauth-users-table th { color: var(--vauth-color-text-muted); font-weight: 500; }
@@ -446,3 +574,43 @@
 
 /* ─── Section variant for danger zone ─────────────────────────────── */
 .vauth-section-danger { border-color: rgba(229, 72, 77, 0.3); }
+
+/* ── OIDC relying-party manager (admin) ────────────────────────────────────────────────────────────── */
+.cgauth-oidc { display: flex; flex-direction: column; gap: 1rem; }
+.cgauth-oidc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.cgauth-oidc-head p { margin: 0; flex: 1 1 22rem; }
+.cgauth-oidc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.cgauth-oidc-item {
+  display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-start; justify-content: space-between;
+  padding: .75rem 1rem; border: 1px solid var(--cgauth-border, #2a2a33); border-radius: 8px;
+}
+.cgauth-oidc-main { flex: 1 1 20rem; min-width: 0; }
+.cgauth-oidc-title { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.cgauth-oidc-meta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .25rem; font-size: .8rem; color: var(--cgauth-muted, #9aa0aa); }
+.cgauth-chip {
+  display: inline-block; padding: .05rem .45rem; border-radius: 999px; font-size: .72rem;
+  background: var(--cgauth-surface-2, rgba(127,127,127,.14)); color: var(--cgauth-muted, #9aa0aa);
+}
+.cgauth-chip--warn { color: #e8b44a; }
+.cgauth-chip--info { color: #6cb6ff; }
+.cgauth-warn-text { color: #e8b44a; font-style: normal; }
+.cgauth-row-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.cgauth-oidc-form {
+  flex: 1 1 100%; display: flex; flex-direction: column; gap: .75rem; margin-top: .75rem;
+  padding-top: .75rem; border-top: 1px solid var(--cgauth-border, #2a2a33);
+}
+.cgauth-field { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; }
+.cgauth-field input, .cgauth-field textarea {
+  font: inherit; padding: .5rem .6rem; border-radius: 6px;
+  border: 1px solid var(--cgauth-border, #2a2a33);
+  background: var(--cgauth-surface-2, rgba(127,127,127,.08)); color: inherit;
+}
+.cgauth-field small { font-weight: 400; }
+.cgauth-scopes { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.cgauth-scope { display: inline-flex; align-items: center; gap: .3rem; font-size: .82rem; }
+.cgauth-check { display: flex; align-items: flex-start; gap: .45rem; font-size: .85rem; }
+.cgauth-secret {
+  padding: .85rem 1rem; border: 1px solid #e8b44a; border-radius: 8px;
+  display: flex; flex-direction: column; gap: .5rem;
+}
+.cgauth-secret-value { font-family: ui-monospace, monospace; font-size: .82rem; word-break: break-all; }

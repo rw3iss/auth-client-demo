@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Placeholder provider mark for the demo's fictional "Test Organization
+  Name" deployment.
+
+  Deliberately generic: this demo is NOT CivicGate (or any other real
+  tenant), so it ships its own neutral mark rather than hotlinking
+  somebody else's logo. Swap this file for your own brand asset and
+  point `iconUrl` at it — nothing else changes.
+
+  Square, flat, no external font (the glyph is paths, so it renders the
+  same everywhere including inside a 16px sign-in button).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Test Organization Name">
+  <defs>
+    <linearGradient id="cgd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#cgd-bg)"/>
+  <!-- Stylised "T" over a baseline bar — a mark, not a letterform we
+       depend on a font to draw. -->
+  <rect x="16" y="17" width="32" height="7" rx="3.5" fill="#ffffff"/>
+  <rect x="28.5" y="17" width="7" height="26" rx="3.5" fill="#ffffff"/>
+  <rect x="18" y="46" width="28" height="5" rx="2.5" fill="#ffffff" opacity="0.55"/>
+</svg>
