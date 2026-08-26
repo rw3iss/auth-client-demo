@@ -243,8 +243,9 @@ src/
 Every demo page derives from a single `CatalogEntry` in `src/catalog.ts`. To add a new feature:
 
 1. Add a `CatalogEntry` (with `id`, `tier`, `componentName`, `summary`, `description`).
-2. Drop a matching page file under `pages/${tier}/${PascalCase(id)}Page.tsx`.
-3. Wire the lazy import + route in `src/app.tsx`.
+2. Drop a matching page file under `pages/${tier}/${PascalCase(id)}Page.tsx`, whose default export is a `createDemoPage({ tier, id, code, render })` call.
+
+That's it — **there is no third step**. `src/app.tsx` enumerates the page files with `import.meta.glob` and walks `CATALOG` to build the route table, so the route, the lazy chunk, the index-page entry and the breadcrumb all follow from those two edits. A catalog entry with no page file is skipped with a console warning rather than crashing the app.
 
 The index page reads from the same config, so the catalog can never silently drift from the available pages.
 
@@ -260,7 +261,7 @@ Or import everything from the top-level barrel: `@rw3iss/auth-client/preact/ui`.
 
 ### Feature index
 
-#### Atoms (13)
+#### Atoms (16)
 
 | Id | Component | What it does |
 |---|---|---|
@@ -281,7 +282,7 @@ Or import everything from the top-level barrel: `@rw3iss/auth-client/preact/ui`.
 | `auth-loading` | `AuthLoading` | Show a spinner during AuthClient bootstrap. |
 | `token-expiry-countdown` | `TokenExpiryCountdown` | Live countdown to access-token expiry. |
 
-#### Forms (12)
+#### Forms (20)
 
 | Id | Component | What it does |
 |---|---|---|
@@ -306,7 +307,11 @@ Or import everything from the top-level barrel: `@rw3iss/auth-client/preact/ui`.
 | `org-settings-form` | `OrgSettingsForm` | Edit organization name and slug. |
 | `org-create-form` | `OrgCreateForm` | Admin: create a new organization. |
 
-#### Flows (6)
+#### Flows (9)
+
+The last two are **demo-authored compositions over the SDK's action hooks**, not components exported by
+`@rw3iss/auth-client` — they exist to show the calls, their arguments and every state each can land in,
+including the states that look like bugs and are not.
 
 | Id | Component | What it does |
 |---|---|---|
@@ -317,6 +322,10 @@ Or import everything from the top-level barrel: `@rw3iss/auth-client/preact/ui`.
 | `complete-sso-callback-flow` | `CompleteSsoCallbackFlow` | Handle the OAuth redirect on /auth/callback. |
 | `complete-impersonation-flow` | `CompleteImpersonationFlow` | Admin: impersonate another user with audit. |
 | `complete-org-admin-flow` | `CompleteOrgAdminFlow` | Full /settings/organization page. |
+| `password-reset-round-trip` | `PasswordResetRoundTrip` † | Both reset calls, every state, and the anti-enumeration contract. |
+| `invitation-inbox` | `InvitationInbox` † | Invitee side: list / accept / decline — and why the emailed link is not redeemed. |
+
+† demo-authored composition (see `src/components/`), not an SDK export.
 
 ## Theming
 
@@ -341,6 +350,17 @@ Today: Preact only. The same component patterns will land in `@rw3iss/auth-clien
 ## Notes / caveats
 
 - Most components call the real auth-server. Without a running server you'll see network errors in the action hooks — the demo renders the UI shell anyway so you can inspect the form.
+- **`npm run dev` against a DEPLOYED auth-server fails on CORS, and the symptom is misleading.** Neither
+  `auth.rw3iss.com` nor `auth.civicgate.org` allow-lists `http://localhost:3010`; the preflight returns
+  204 with no `Access-Control-Allow-Origin`, so every action reports `Failed to fetch` — which reads as
+  "the server is down" when the server is fine and answering. Only the deployed demo origin
+  (`https://auth-demo.rw3iss.com`) is on the list. For local work, run an auth-server locally
+  (`VITE_AUTH_SERVER_URL=http://localhost:8080`, the default) or add your dev origin to the target
+  deployment's CORS configuration. Check it in one line:
+  ```sh
+  curl -si -X OPTIONS "$AUTH/api/v1/auth/password/reset-request" \
+    -H 'Origin: http://localhost:3010' -H 'Access-Control-Request-Method: POST' | grep -i allow-origin
+  ```
 - The org-switcher demo approximates org-context switching; first-class `refreshAccessToken({ organizationId })` is on the roadmap.
 - SSO buttons navigate the browser to the provider. In the demo they redirect back to the SSO-callback-flow demo page so you can walk the whole flow end-to-end.
 - **`SsoButton*` and `SignInWithProvider` answer different questions.** `SsoButton` is "continue with

@@ -726,3 +726,88 @@
     .demo-specimen { max-width: none; flex-basis: 100%; }
     .demo-provider-resize-box { width: 100%; }
 }
+
+/* ─── Flow callouts + state readouts ─────────────────────────────────
+ *
+ * The two demo-authored flows (password-reset round trip, invitation
+ * inbox) exist to teach a server CONTRACT as much as to exercise an
+ * endpoint — "this response is identical whether or not the account
+ * exists", "nothing consumes the token in that link". A callout is how
+ * that gets said next to the thing it describes, instead of in a
+ * paragraph nobody reads above the fold.
+ *
+ * Four tones, all built from the existing token palette so a retheme
+ * carries them along: neutral (info), warn, ok, err.
+ */
+.demo-callout {
+    border: 1px solid var(--color-border);
+    border-left-width: 3px;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-elev);
+    padding: var(--space-4);
+    margin: var(--space-4) 0 0;
+}
+.demo-callout:first-child { margin-top: 0; }
+.demo-callout p { margin: 0 0 var(--space-3); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.demo-callout p:last-child { margin-bottom: 0; }
+.demo-callout strong { color: var(--color-text); }
+.demo-callout ol, .demo-callout ul {
+    margin: 0 0 var(--space-3);
+    padding-left: var(--space-5);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+.demo-callout li { margin-bottom: var(--space-2); }
+.demo-callout li:last-child { margin-bottom: 0; }
+.demo-callout-title {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text);
+}
+.demo-callout-info { border-left-color: var(--color-primary); }
+.demo-callout-warn { border-left-color: var(--color-warn); background: var(--color-warn-bg-subtle); }
+.demo-callout-ok   { border-left-color: var(--color-success); background: var(--color-success-bg-subtle); }
+.demo-callout-err  { border-left-color: var(--color-danger); }
+
+/* The action-state pill: idle / loading / success / error. Mirrors the
+ * SDK's ActionState lifecycle so the demo can show which of the four a
+ * call is actually in, rather than only its happy path. */
+.demo-state {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 2px var(--space-3);
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono, monospace);
+}
+.demo-state::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background: currentColor; }
+.demo-state[data-state="loading"] { color: var(--color-warn); }
+.demo-state[data-state="success"] { color: var(--color-success); }
+.demo-state[data-state="error"]   { color: var(--color-danger); }
+
+/* Key/value list — the "what was actually sent" readout under a call. */
+.demo-kv { margin: var(--space-3) 0 0; display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); font-size: var(--font-size-sm); }
+.demo-kv dt { color: var(--color-text-muted); }
+.demo-kv dd { margin: 0; color: var(--color-text); overflow-wrap: anywhere; }
+
+/* Step header inside a flow card. */
+.demo-step-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-3); }
+.demo-step-endpoint { font-family: var(--font-mono, monospace); font-size: var(--font-size-xs); color: var(--color-text-dim); overflow-wrap: anywhere; }
+
+/* Invitation row — one card per pending invitation. */
+.demo-invite-row {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    margin-bottom: var(--space-3);
+}
+.demo-invite-row:last-child { margin-bottom: 0; }
+.demo-invite-row[data-matched="true"] { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+.demo-invite-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.demo-invite-org { font-weight: 600; }
+.demo-invite-actions { display: flex; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap; align-items: center; }

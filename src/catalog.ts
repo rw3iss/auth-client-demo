@@ -321,6 +321,20 @@ export const CATALOG: CatalogEntry[] = [
         relatedTo: ['users-table', 'admin-user-edit-panel', 'role-gate'],
     },
     {
+        id: 'password-reset-round-trip', tier: 'flows', name: 'Password Reset Round Trip', componentName: 'PasswordResetRoundTrip',
+        summary: 'Both reset calls, every state, and the anti-enumeration contract.',
+        description: 'Request a reset link, then consume the token — the two anonymous SDK calls side by side with their arguments, endpoints, and all four action states. Exists to make the confusing part explicit: the request step answers identically for a registered address and one that has never existed, so a demo that only showed the happy path would teach the opposite of what the endpoint does.',
+        notes: 'Demo-authored composition over the SDK\'s useRequestPasswordReset / useResetPassword hooks — not a component exported by @rw3iss/auth-client. For the drop-in route component, see CompletePasswordResetFlow.',
+        relatedTo: ['complete-password-reset-flow', 'password-reset-request-form', 'password-reset-form', 'complete-login-flow'],
+    },
+    {
+        id: 'invitation-inbox', tier: 'flows', name: 'Invitation Inbox', componentName: 'InvitationInbox',
+        summary: 'Invitee side: list, accept, decline — and why the emailed link is not redeemed.',
+        description: 'The whole invitee-side surface (listMyInvitations / acceptInvitation / declineInvitation) with the resulting states, plus the single most confusing thing about the flow: the invitation email carries code + token, and no invitee endpoint consumes either. Acceptance is authenticated and keyed on the invitation id, with the server matching the invitation\'s email against the caller\'s own.',
+        notes: 'Demo-authored composition over the SDK\'s useListMyInvitations / useAcceptInvitation / useDeclineInvitation hooks — not a component exported by @rw3iss/auth-client. For the drop-in list, see InvitationsList.',
+        relatedTo: ['invitations-list', 'invitation-accept-card', 'invitations-admin-list', 'invite-member-form', 'org-switcher', 'register-form'],
+    },
+    {
         id: 'complete-org-admin-flow', tier: 'flows', name: 'Complete Org Admin Flow', componentName: 'CompleteOrgAdminFlow',
         summary: 'Full /settings/organization page.',
         description: 'One-page composition: settings, members, invite + pending invitations list, custom roles. Drop in at /settings/organization.',
