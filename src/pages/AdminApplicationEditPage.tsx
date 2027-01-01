@@ -333,7 +333,7 @@ export function AdminApplicationEditPage() {
                                 <input
                                     class="vauth-input"
                                     value={app.frontend_url ?? ''}
-                                    placeholder="https://auction-next.ryanweiss.net"
+                                    placeholder="https://app.example.com"
                                     onInput={(e) => update('frontend_url', (e.target as HTMLInputElement).value || null)}
                                 />
                                 <p class="demo-hint">
