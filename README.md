@@ -61,8 +61,8 @@ and every provider-aware component brands itself.
 
 This demo **supplies the identity host-side** rather than reading it from the server:
 
-1. `auth.rw3iss.com` is a shared deployment this repo does not own, and as of this writing it does
-   not serve `/provider` (404 → the SDK degrades to a generic "Sign in").
+1. `auth.rw3iss.com` is a shared deployment this repo does not own. Since 2027-01-01 it serves
+   `/provider`, but only with the generic name "Auth Server".
 2. The demo is not a real tenant. Branding it as an actual organisation would misrepresent that
    organisation.
 
@@ -86,8 +86,7 @@ wiring — every `SignInWithProvider` / `ProviderIcon` / `ProviderBranding` in t
 that already knows who the provider is.
 
 Set `VITE_PROVIDER_FROM_SERVER=1` to drop the override and watch the SDK resolve from the server
-instead. Today that yields the generic label, because nothing is published — which is the honest
-render, not a bug. `/login` prints `useProvider().source` (`override` | `server` | `fallback`) so it
+instead. Today that yields the generic "Auth Server" identity. `/login` prints `useProvider().source` (`override` | `server` | `fallback`) so it
 is never ambiguous which path is live.
 
 To brand it as your own deployment, swap the five display fields in `demoProvider` and replace
@@ -165,18 +164,11 @@ Cloudflare. TLS via Let's Encrypt (auto-renew via `certbot-renew.timer`). Nginx 
 A push to `production` that fails typecheck or build is rejected by the workflow and never reaches the
 server. **A push to `main` deploys nothing** — `production` is the deploy branch.
 
-### CI status — verified 2026-08-25
+### CI status — verified 2027-01-01
 
-**The workflow has never run, and cannot yet.** Checked against the GitHub API:
-
-- the repo has **zero Actions secrets** (`actions/secrets` → `total_count: 0`), so `DEPLOY_SSH_KEY`,
-  `DEPLOY_HOST`, `DEPLOY_USER` and `GH_PAT` are all missing;
-- there is **no `production` branch** on the remote — `main` is the only one;
-- consequently there are **no workflow runs** in the repo's history.
-
-The bundle currently live was uploaded **by hand** (`last-modified` 2026-07-24), which is also why it
-predates anything in this README. To turn CI on: add the four secrets below, then create and push
-`production`.
+**CI cannot deploy yet; use the manual deploy below.** The repo has no Actions secrets and no
+`production` branch, so the one run (`workflow_dispatch`, 2026-08-25) built and then failed at the SSH
+step. To turn CI on: add the secrets below, then create and push `production`.
 
 **Required GitHub secrets** (`rw3iss/auth-client-demo` → Settings → Secrets and variables → Actions):
 
