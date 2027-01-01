@@ -19,7 +19,7 @@ const mockInvitation: InvitationRecord = {
     email: 'you@example.com',
     code: 'DEMO123',
     invited_by: 'demo-admin-id',
-    expires_at: Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60,
+    expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
     status: 'pending',
     organization: { id: 'demo-org-id', slug: 'demo-org', name: 'Demo Organization' },
     invited_by_user: { id: 'demo-admin-id', email: 'admin@example.com' },
